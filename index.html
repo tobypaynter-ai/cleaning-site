@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SparkleClean | Professional Domestic & Commercial Cleaning Services</title>
+  <meta name="description" content="SparkleClean offers trusted domestic and commercial cleaning services. Fully insured, trained staff, flexible scheduling. Request a free quote today." />
+  <meta name="keywords" content="cleaning services, domestic cleaning, commercial cleaning, office cleaning, professional cleaners, home cleaning, insured cleaners" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Variables ── */
+    :root {
+      --navy:   #0d2137;
+      --blue:   #1a6fb5;
+      --sky:    #e8f3fc;
+      --teal:   #2bb5a0;
+      --white:  #ffffff;
+      --off:    #f7f9fc;
+      --grey:   #8899ab;
+      --dark:   #1c2b3a;
+      --light-border: rgba(26,111,181,.15);
+      --shadow: 0 4px 32px rgba(13,33,55,.10);
+      --shadow-lg: 0 12px 56px rgba(13,33,55,.16);
+      --radius: 16px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--dark); background: var(--white); line-height: 1.65; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ── Utility ── */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 96px 0; }
+    .section--alt { background: var(--off); }
+    .badge {
+      display: inline-block; background: rgba(43,181,160,.12); color: var(--teal);
+      font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 100px; margin-bottom: 18px;
+    }
+    .section-title {
+      font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 600; color: var(--navy); line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-sub { color: var(--grey); font-size: 1.05rem; max-width: 560px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 100px; font-family: var(--font-body);
+      font-size: .95rem; font-weight: 600; cursor: pointer; transition: all .25s;
+      border: 2px solid transparent;
+    }
+    .btn-primary { background: var(--blue); color: var(--white); }
+    .btn-primary:hover { background: #155fa0; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,111,181,.35); }
+    .btn-outline { background: transparent; border-color: var(--blue); color: var(--blue); }
+    .btn-outline:hover { background: var(--blue); color: var(--white); transform: translateY(-2px); }
+    .btn-white { background: var(--white); color: var(--navy); }
+    .btn-white:hover { background: var(--sky); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,255,255,.25); }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--light-border);
+      transition: box-shadow .3s;
+    }
+    .nav.scrolled { box-shadow: var(--shadow); }
+    .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .nav__logo { display: flex; align-items: center; gap: 10px; }
+    .nav__logo-icon {
+      width: 38px; height: 38px; background: var(--blue); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav__logo-text { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--navy); }
+    .nav__links { display: flex; align-items: center; gap: 32px; }
+    .nav__links a { font-size: .9rem; font-weight: 500; color: var(--dark); transition: color .2s; }
+    .nav__links a:hover { color: var(--blue); }
+    .nav__cta { display: flex; align-items: center; gap: 14px; }
+    .nav__phone { font-weight: 600; color: var(--navy); font-size: .9rem; display: flex; align-items: center; gap: 6px; }
+    .nav__phone:hover { color: var(--blue); }
+    .nav__burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .nav__burger span { width: 24px; height: 2px; background: var(--navy); border-radius: 2px; transition: all .3s; }
+    .nav__mobile { display: none; flex-direction: column; padding: 16px 24px 24px; gap: 16px; border-top: 1px solid var(--light-border); }
+    .nav__mobile a { font-size: 1rem; font-weight: 500; color: var(--dark); padding: 8px 0; }
+    .nav__mobile.open { display: flex; }
+
+    /* ── HERO ── */
+    .hero {
+      padding-top: 72px; min-height: 100vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 55%, #1a6fb5 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 120px;
+      background: var(--white); clip-path: ellipse(60% 100% at 50% 100%);
+    }
+    .hero__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; position: relative; z-index: 1; padding: 80px 0; }
+    .hero__tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.1); color: rgba(255,255,255,.85); font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 8px 16px; border-radius: 100px; border: 1px solid rgba(255,255,255,.15); margin-bottom: 24px; }
+    .hero__tag svg { opacity: .7; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 700; color: var(--white); line-height: 1.12; margin-bottom: 20px; }
+    .hero h1 span { color: #5dd9c7; }
+    .hero__sub { color: rgba(255,255,255,.75); font-size: 1.1rem; margin-bottom: 36px; max-width: 480px; }
+    .hero__actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+    .hero__trust { display: flex; gap: 28px; flex-wrap: wrap; }
+    .hero__trust-item { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.7); font-size: .85rem; }
+    .hero__trust-item svg { flex-shrink: 0; }
+    .hero__visual { position: relative; }
+    .hero__card-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .hero__img-card {
+      border-radius: 20px; overflow: hidden; position: relative;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+      aspect-ratio: 3/4;
+    }
+    .hero__img-card:first-child { margin-top: 32px; }
+    .hero__img-card img { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+    .hero__stat {
+      position: absolute; bottom: 16px; left: 16px; right: 16px;
+      background: rgba(255,255,255,.95); border-radius: 12px; padding: 12px 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .hero__stat-num { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--navy); }
+    .hero__stat-label { font-size: .75rem; color: var(--grey); font-weight: 500; line-height: 1.3; }
+
+    /* Illustrated scene cards */
+    .scene-card {
+      border-radius: 20px; overflow: hidden; position: relative;
+      aspect-ratio: 3/4; display: flex; flex-direction: column;
+    }
+    .scene-home { background: linear-gradient(160deg, #dbeeff 0%, #c5dfff 100%); }
+    .scene-office { background: linear-gradient(160deg, #cff5ef 0%, #b3edd7 100%); }
+    .scene-svg { flex: 1; display: flex; align-items: flex-end; justify-content: center; padding: 20px 20px 0; }
+
+    /* ── TRUST STRIP ── */
+    .trust-strip { background: var(--navy); padding: 28px 0; }
+    .trust-strip__inner { display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.8); font-size: .9rem; font-weight: 500; }
+    .trust-item svg { flex-shrink: 0; }
+
+    /* ── SERVICES ── */
+    .services__header { text-align: center; margin-bottom: 64px; }
+    .services__header .section-sub { margin: 0 auto; }
+    .services__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .service-card {
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow); transition: transform .3s, box-shadow .3s;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .service-card__img { position: relative; height: 260px; overflow: hidden; }
+    .service-card__img-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .service-card__body { padding: 36px; background: var(--white); }
+    .service-card__icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+    .service-card__icon--home { background: var(--sky); }
+    .service-card__icon--office { background: rgba(43,181,160,.1); }
+    .service-card h3 { font-family: var(--font-display); font-size: 1.55rem; font-weight: 600; color: var(--navy); margin-bottom: 12px; }
+    .service-card p { color: var(--grey); margin-bottom: 24px; }
+    .service-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .service-list li { display: flex; align-items: flex-start; gap: 10px; font-size: .9rem; color: var(--dark); }
+    .check { width: 20px; height: 20px; border-radius: 50%; background: var(--sky); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .check--teal { background: rgba(43,181,160,.12); }
+    .check svg { color: var(--blue); }
+    .check--teal svg { color: var(--teal); }
+
+    /* ── WHY US ── */
+    .why__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .why__visual { position: relative; }
+    .why__img-main {
+      border-radius: 24px; overflow: hidden; height: 480px;
+      background: linear-gradient(145deg, #dbeeff, #c2d8f5);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .why__badge-float {
+      position: absolute; bottom: -24px; right: -24px;
+      background: var(--white); border-radius: 20px; padding: 20px 24px;
+      box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 14px;
+    }
+    .why__badge-icon { width: 48px; height: 48px; background: linear-gradient(135deg,#1a6fb5,#2bb5a0); border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+    .why__badge-text strong { display: block; font-size: 1.3rem; font-family: var(--font-display); color: var(--navy); }
+    .why__badge-text span { font-size: .8rem; color: var(--grey); }
+    .why__content .section-sub { margin-bottom: 40px; }
+    .why__feats { display: grid; gap: 24px; }
+    .why-feat { display: flex; gap: 18px; }
+    .why-feat__icon { width: 48px; height: 48px; border-radius: 14px; background: var(--sky); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .why-feat h4 { font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .why-feat p { font-size: .9rem; color: var(--grey); }
+
+    /* ── ABOUT ── */
+    .about__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about__visual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .about__img { border-radius: 16px; overflow: hidden; }
+    .about__img--tall { grid-row: span 2; }
+    .about__img-inner {
+      width: 100%; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
+    .about__stat { background: var(--white); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); text-align: center; }
+    .about__stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--blue); }
+    .about__stat-label { font-size: .8rem; color: var(--grey); margin-top: 2px; }
+    .about__content p { color: var(--grey); margin-bottom: 20px; }
+    .about__badges { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .about__badge { display: flex; align-items: center; gap: 8px; background: var(--sky); border-radius: 100px; padding: 10px 18px; font-size: .85rem; font-weight: 600; color: var(--navy); }
+
+    /* ── GALLERY ── */
+    .gallery__header { text-align: center; margin-bottom: 48px; }
+    .gallery__grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; gap: 16px; }
+    .gallery__item { border-radius: 16px; overflow: hidden; position: relative; }
+    .gallery__item--wide { grid-column: span 2; }
+    .gallery__item--tall { grid-row: span 2; }
+    .gallery__inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .gallery__overlay {
+      position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,33,55,.5) 0%, transparent 60%);
+      opacity: 0; transition: opacity .3s; display: flex; align-items: flex-end; padding: 20px;
+    }
+    .gallery__item:hover .gallery__overlay { opacity: 1; }
+    .gallery__label { color: var(--white); font-weight: 600; font-size: .9rem; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials__header { text-align: center; margin-bottom: 56px; }
+    .testimonials__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testi-card { background: var(--white); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); border: 1px solid var(--light-border); transition: transform .3s; }
+    .testi-card:hover { transform: translateY(-4px); }
+    .testi-stars { display: flex; gap: 4px; margin-bottom: 16px; }
+    .testi-star { color: #f59e0b; font-size: 1rem; }
+    .testi-quote { font-size: .95rem; color: var(--dark); line-height: 1.7; margin-bottom: 24px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--white); }
+    .testi-name { font-weight: 600; color: var(--navy); font-size: .9rem; }
+    .testi-role { font-size: .8rem; color: var(--grey); }
+
+    /* ── FAQ ── */
+    .faq__inner { max-width: 760px; margin: 0 auto; }
+    .faq__header { text-align: center; margin-bottom: 48px; }
+    .faq-item { border-bottom: 1px solid var(--light-border); }
+    .faq-q {
+      width: 100%; text-align: left; padding: 22px 0; font-family: var(--font-body);
+      font-size: 1rem; font-weight: 600; color: var(--navy); background: none; border: none;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .faq-icon { width: 28px; height: 28px; border-radius: 50%; background: var(--sky); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform .3s, background .3s; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--blue); }
+    .faq-item.open .faq-icon svg { stroke: white; }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .35s; }
+    .faq-item.open .faq-a { max-height: 200px; }
+    .faq-a p { padding-bottom: 20px; color: var(--grey); font-size: .95rem; line-height: 1.7; }
+
+    /* ── CONTACT ── */
+    .contact__inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
+    .contact__info h2 { font-family: var(--font-display); font-size: 2.2rem; color: var(--navy); margin-bottom: 16px; }
+    .contact__info p { color: var(--grey); margin-bottom: 32px; }
+    .contact__details { display: flex; flex-direction: column; gap: 20px; }
+    .contact__detail { display: flex; align-items: flex-start; gap: 16px; }
+    .contact__detail-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--sky); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact__detail-text strong { display: block; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+    .contact__detail-text a, .contact__detail-text span { color: var(--grey); font-size: .9rem; }
+    .contact__detail-text a:hover { color: var(--blue); }
+    .contact__form-wrap { background: var(--white); border-radius: 24px; padding: 44px; box-shadow: var(--shadow-lg); border: 1px solid var(--light-border); }
+    .form-title { font-family: var(--font-display); font-size: 1.5rem; color: var(--navy); margin-bottom: 28px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group--full { grid-column: span 2; }
+    .form-group label { font-size: .85rem; font-weight: 600; color: var(--dark); }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 13px 16px; border: 1.5px solid var(--light-border); border-radius: 10px;
+      font-family: var(--font-body); font-size: .95rem; color: var(--dark); background: var(--off);
+      transition: border-color .2s, box-shadow .2s; outline: none; width: 100%;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,111,181,.1); background: var(--white);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit { width: 100%; margin-top: 8px; justify-content: center; font-size: 1rem; padding: 16px; border-radius: 12px; }
+    .form-note { text-align: center; font-size: .8rem; color: var(--grey); margin-top: 12px; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner { background: linear-gradient(135deg, var(--navy), #1a5d9e); padding: 80px 0; text-align: center; }
+    .cta-banner h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.6rem); color: var(--white); margin-bottom: 16px; }
+    .cta-banner p { color: rgba(255,255,255,.7); margin-bottom: 36px; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .cta-banner__actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    .footer { background: var(--dark); color: rgba(255,255,255,.7); padding: 64px 0 32px; }
+    .footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px; margin-bottom: 48px; }
+    .footer__brand p { font-size: .9rem; margin: 16px 0 24px; line-height: 1.7; }
+    .footer__social { display: flex; gap: 12px; }
+    .footer__social a { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; transition: background .2s; }
+    .footer__social a:hover { background: var(--blue); }
+    .footer__col h4 { color: var(--white); font-weight: 600; margin-bottom: 18px; font-size: .95rem; }
+    .footer__col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer__col ul li a { font-size: .88rem; transition: color .2s; }
+    .footer__col ul li a:hover { color: var(--white); }
+    .footer__col ul li { font-size: .88rem; }
+    .footer__bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; }
+    .footer__bottom p { font-size: .82rem; }
+    .footer__logo-text { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--white); }
+    .footer__nav { display: flex; gap: 20px; }
+    .footer__nav a { font-size: .82rem; transition: color .2s; }
+    .footer__nav a:hover { color: var(--white); }
+
+    /* ── SUCCESS TOAST ── */
+    .toast {
+      position: fixed; bottom: 32px; right: 32px; z-index: 9999;
+      background: var(--navy); color: var(--white); padding: 16px 24px;
+      border-radius: 14px; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px;
+      transform: translateY(120px); opacity: 0; transition: all .4s cubic-bezier(.34,1.56,.64,1);
+      max-width: 340px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast-icon { width: 32px; height: 32px; background: var(--teal); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero__inner { grid-template-columns: 1fr; text-align: center; }
+      .hero__sub { margin-left: auto; margin-right: auto; }
+      .hero__actions { justify-content: center; }
+      .hero__trust { justify-content: center; }
+      .hero__visual { display: none; }
+      .services__grid { grid-template-columns: 1fr; }
+      .why__inner { grid-template-columns: 1fr; }
+      .why__visual { display: none; }
+      .about__inner { grid-template-columns: 1fr; }
+      .about__visual-grid { display: none; }
+      .testimonials__grid { grid-template-columns: 1fr 1fr; }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+      .contact__inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 72px 0; }
+      .nav__links, .nav__cta .btn { display: none; }
+      .nav__burger { display: flex; }
+      .gallery__grid { grid-template-columns: 1fr 1fr; }
+      .gallery__item--wide { grid-column: span 2; }
+      .gallery__item--tall { grid-row: auto; }
+      .testimonials__grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group--full { grid-column: span 1; }
+      .footer__grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer__bottom { flex-direction: column; gap: 12px; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .gallery__grid { grid-template-columns: 1fr; }
+      .gallery__item--wide { grid-column: span 1; }
+      .trust-strip__inner { gap: 24px; }
+      .hero__actions { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="#home" class="nav__logo">
+        <div class="nav__logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <span class="nav__logo-text">SparkleClean</span>
+      </a>
+      <div class="nav__links">
+        <a href="#services">Services</a>
+        <a href="#about">About Us</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav__cta">
+        <a href="tel:+441752000000" class="nav__phone">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .82h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.09 17.91l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          01752 000 000
+        </a>
+        <a href="#contact" class="btn btn-primary">Get a Quote</a>
+      </div>
+      <div class="nav__burger" id="burger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="nav__mobile" id="mobileMenu">
+      <a href="#services">Services</a>
+      <a href="#about">About Us</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:+441752000000" style="color:var(--blue);font-weight:600">📞 01752 000 000</a>
+      <a href="#contact" class="btn btn-primary" style="text-align:center">Get a Free Quote</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero__inner">
+      <div class="hero__content">
+        <div class="hero__tag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Trusted Cleaning Professionals
+        </div>
+        <h1>A Cleaner Space,<br/>A <span>Brighter</span> Every Day</h1>
+        <p class="hero__sub">Professional domestic and commercial cleaning services you can rely on. Fully insured, trained staff, and flexible scheduling — tailored to you.</p>
+        <div class="hero__actions">
+          <a href="#contact" class="btn btn-white">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Request a Free Quote
+          </a>
+          <a href="tel:+441752000000" class="btn btn-outline" style="border-color:rgba(255,255,255,.4);color:white;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .82h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.09 17.91l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            Call Us Now
+          </a>
+        </div>
+        <div class="hero__trust">
+          <div class="hero__trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5dd9c7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Fully Insured
+          </div>
+          <div class="hero__trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5dd9c7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Trained & Vetted Staff
+          </div>
+          <div class="hero__trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5dd9c7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Flexible Scheduling
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__card-wrap">
+          <!-- Home cleaning illustration -->
+          <div class="scene-card scene-home" style="margin-top:32px;">
+            <div class="scene-svg">
+              <svg viewBox="0 0 180 220" width="180" xmlns="http://www.w3.org/2000/svg">
+                <!-- House -->
+                <rect x="20" y="90" width="140" height="120" rx="4" fill="#fff" opacity=".9"/>
+                <polygon points="10,95 90,35 170,95" fill="#1a6fb5" opacity=".7"/>
+                <!-- Door -->
+                <rect x="70" y="160" width="40" height="50" rx="4" fill="#dbeeff"/>
+                <circle cx="104" cy="186" r="3" fill="#1a6fb5"/>
+                <!-- Windows -->
+                <rect x="30" y="115" width="35" height="30" rx="4" fill="#dbeeff"/>
+                <rect x="115" y="115" width="35" height="30" rx="4" fill="#dbeeff"/>
+                <!-- Cleaner figure -->
+                <circle cx="90" cy="150" r="14" fill="#fff" stroke="#1a6fb5" stroke-width="2"/>
+                <path d="M76 175 Q90 165 104 175 L108 210 H72 Z" fill="#1a6fb5" opacity=".8"/>
+                <!-- Mop -->
+                <line x1="105" y1="168" x2="135" y2="140" stroke="#8899ab" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="136" cy="136" rx="10" ry="5" fill="#5dd9c7" opacity=".8"/>
+                <!-- Sparkles -->
+                <text x="30" y="75" font-size="18" fill="#f59e0b">✦</text>
+                <text x="140" y="80" font-size="12" fill="#5dd9c7">✦</text>
+                <text x="155" y="60" font-size="10" fill="#1a6fb5">✦</text>
+              </svg>
+            </div>
+            <div class="hero__stat">
+              <div>
+                <div class="hero__stat-num">500+</div>
+                <div class="hero__stat-label">Happy Home Clients</div>
+              </div>
+            </div>
+          </div>
+          <!-- Office cleaning illustration -->
+          <div class="scene-card scene-office">
+            <div class="scene-svg">
+              <svg viewBox="0 0 180 220" width="180" xmlns="http://www.w3.org/2000/svg">
+                <!-- Building -->
+                <rect x="15" y="50" width="150" height="165" rx="4" fill="#fff" opacity=".9"/>
+                <!-- Windows grid -->
+                <rect x="30" y="70" width="28" height="22" rx="3" fill="#cff5ef"/>
+                <rect x="76" y="70" width="28" height="22" rx="3" fill="#cff5ef"/>
+                <rect x="122" y="70" width="28" height="22" rx="3" fill="#cff5ef"/>
+                <rect x="30" y="108" width="28" height="22" rx="3" fill="#cff5ef"/>
+                <rect x="76" y="108" width="28" height="22" rx="3" fill="#2bb5a0" opacity=".5"/>
+                <rect x="122" y="108" width="28" height="22" rx="3" fill="#cff5ef"/>
+                <!-- Cleaner -->
+                <circle cx="90" cy="155" r="13" fill="#fff" stroke="#2bb5a0" stroke-width="2"/>
+                <path d="M77 178 Q90 168 103 178 L107 215 H73 Z" fill="#2bb5a0" opacity=".8"/>
+                <!-- Vacuum -->
+                <rect x="103" y="185" width="30" height="8" rx="4" fill="#0d2137" opacity=".6"/>
+                <line x1="110" y1="185" x2="108" y2="172" stroke="#8899ab" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Sparkles -->
+                <text x="20" y="45" font-size="16" fill="#2bb5a0">✦</text>
+                <text x="148" y="48" font-size="11" fill="#1a6fb5">✦</text>
+                <text x="10" y="130" font-size="9" fill="#f59e0b">✦</text>
+              </svg>
+            </div>
+            <div class="hero__stat">
+              <div>
+                <div class="hero__stat-num">200+</div>
+                <div class="hero__stat-label">Business Clients</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRUST STRIP ── -->
+<div class="trust-strip">
+  <div class="container">
+    <div class="trust-strip__inner">
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5dd9c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Fully Insured & Bonded
+      </div>
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5dd9c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        DBS Checked Staff
+      </div>
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5dd9c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Flexible Scheduling
+      </div>
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5dd9c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        5-Star Rated Service
+      </div>
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5dd9c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        Domestic & Commercial
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SERVICES ── -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="services__header">
+      <span class="badge">Our Services</span>
+      <h2 class="section-title">Cleaning Solutions for Every Need</h2>
+      <p class="section-sub">Whether it's your home or your business, we deliver spotless results with care and professionalism every time.</p>
+    </div>
+    <div class="services__grid">
+      <!-- Domestic -->
+      <div class="service-card">
+        <div class="service-card__img">
+          <div class="service-card__img-inner" style="background: linear-gradient(145deg,#dbeeff,#b8d4f5); height:100%;">
+            <svg viewBox="0 0 320 260" width="320" xmlns="http://www.w3.org/2000/svg">
+              <!-- Living room scene -->
+              <rect width="320" height="260" fill="none"/>
+              <!-- Floor -->
+              <rect x="0" y="200" width="320" height="60" fill="#e8f3fc" opacity=".6"/>
+              <!-- Sofa -->
+              <rect x="30" y="155" width="160" height="55" rx="12" fill="#1a6fb5" opacity=".3"/>
+              <rect x="20" y="145" width="180" height="25" rx="8" fill="#1a6fb5" opacity=".4"/>
+              <rect x="20" y="160" width="18" height="50" rx="6" fill="#1a6fb5" opacity=".4"/>
+              <rect x="182" y="160" width="18" height="50" rx="6" fill="#1a6fb5" opacity=".4"/>
+              <!-- Cushions -->
+              <rect x="45" y="155" width="40" height="40" rx="8" fill="white" opacity=".5"/>
+              <rect x="115" y="155" width="40" height="40" rx="8" fill="white" opacity=".5"/>
+              <!-- Table -->
+              <rect x="220" y="170" width="70" height="40" rx="8" fill="#fff" opacity=".6"/>
+              <rect x="228" y="209" width="8" height="20" rx="4" fill="#fff" opacity=".5"/>
+              <rect x="275" y="209" width="8" height="20" rx="4" fill="#fff" opacity=".5"/>
+              <!-- Plant -->
+              <rect x="274" y="160" width="8" height="40" fill="#2bb5a0" opacity=".6"/>
+              <ellipse cx="278" cy="150" rx="22" ry="18" fill="#2bb5a0" opacity=".5"/>
+              <!-- Cleaner -->
+              <circle cx="200" cy="145" r="18" fill="white" opacity=".9"/>
+              <path d="M182 175 Q200 163 218 175 L224 210 H176 Z" fill="#1a6fb5" opacity=".7"/>
+              <line x1="218" y1="168" x2="250" y2="135" stroke="#8899ab" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="252" cy="130" rx="14" ry="6" fill="#5dd9c7" opacity=".7"/>
+              <!-- Sparkles -->
+              <text x="60" y="130" font-size="22" fill="#f59e0b" opacity=".8">✦</text>
+              <text x="265" y="120" font-size="14" fill="#5dd9c7" opacity=".8">✦</text>
+            </svg>
+          </div>
+        </div>
+        <div class="service-card__body">
+          <div class="service-card__icon service-card__icon--home">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Domestic Cleaning</h3>
+          <p>Tailored home cleaning services that fit around your life. From regular weekly cleans to one-off deep cleans — we'll make your home shine.</p>
+          <ul class="service-list">
+            <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Regular weekly & fortnightly cleans</li>
+            <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>One-off deep cleans</li>
+            <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>End-of-tenancy cleaning</li>
+            <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Kitchen & bathroom specialists</li>
+            <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Eco-friendly products available</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Get a Home Cleaning Quote</a>
+        </div>
+      </div>
+
+      <!-- Commercial -->
+      <div class="service-card">
+        <div class="service-card__img">
+          <div class="service-card__img-inner" style="background: linear-gradient(145deg,#cff5ef,#a8ead9); height:100%;">
+            <svg viewBox="0 0 320 260" width="320" xmlns="http://www.w3.org/2000/svg">
+              <!-- Office scene -->
+              <rect width="320" height="260" fill="none"/>
+              <!-- Floor -->
+              <rect x="0" y="210" width="320" height="50" fill="#b3edd7" opacity=".4"/>
+              <!-- Desk 1 -->
+              <rect x="20" y="160" width="110" height="55" rx="6" fill="white" opacity=".7"/>
+              <rect x="20" y="152" width="110" height="12" rx="4" fill="white" opacity=".8"/>
+              <!-- Monitor -->
+              <rect x="50" y="120" width="50" height="35" rx="4" fill="#0d2137" opacity=".5"/>
+              <rect x="68" y="155" width="14" height="8" rx="2" fill="#0d2137" opacity=".4"/>
+              <!-- Desk 2 -->
+              <rect x="180" y="160" width="110" height="55" rx="6" fill="white" opacity=".7"/>
+              <rect x="180" y="152" width="110" height="12" rx="4" fill="white" opacity=".8"/>
+              <rect x="208" y="118" width="54" height="37" rx="4" fill="#0d2137" opacity=".5"/>
+              <!-- Cleaner -->
+              <circle cx="155" cy="148" r="18" fill="white" opacity=".9"/>
+              <path d="M137 178 Q155 166 173 178 L179 215 H131 Z" fill="#2bb5a0" opacity=".7"/>
+              <!-- Vacuum cleaner -->
+              <rect x="173" y="188" width="35" height="10" rx="5" fill="#0d2137" opacity=".6"/>
+              <line x1="180" y1="188" x2="176" y2="172" stroke="#8899ab" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Window -->
+              <rect x="35" y="55" width="250" height="55" rx="6" fill="#1a6fb5" opacity=".15"/>
+              <line x1="160" y1="55" x2="160" y2="110" stroke="#1a6fb5" stroke-width="2" opacity=".3"/>
+              <!-- Sparkles -->
+              <text x="265" y="150" font-size="18" fill="#f59e0b" opacity=".8">✦</text>
+              <text x="30" y="100" font-size="12" fill="#2bb5a0" opacity=".8">✦</text>
+            </svg>
+          </div>
+        </div>
+        <div class="service-card__body">
+          <div class="service-card__icon service-card__icon--office">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2bb5a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Commercial Cleaning</h3>
+          <p>Professional cleaning for offices, retail spaces, and more. We work around your business hours to ensure minimal disruption and maximum cleanliness.</p>
+          <ul class="service-list">
+            <li><span class="check check--teal"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2bb5a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Office & workspace cleaning</li>
+            <li><span class="check check--teal"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2bb5a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Retail & hospitality venues</li>
+            <li><span class="check check--teal"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2bb5a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>After-build cleans</li>
+            <li><span class="check check--teal"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2bb5a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Daily, weekly or monthly contracts</li>
+            <li><span class="check check--teal"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2bb5a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Out-of-hours cleaning available</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline" style="border-color:var(--teal);color:var(--teal);" onmouseover="this.style.background='#2bb5a0';this.style.color='white';" onmouseout="this.style.background='transparent';this.style.color='#2bb5a0';">Get a Commercial Quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY CHOOSE US ── -->
+<section class="section section--alt" id="why">
+  <div class="container">
+    <div class="why__inner">
+      <div class="why__visual">
+        <div class="why__img-main">
+          <svg viewBox="0 0 380 400" width="380" xmlns="http://www.w3.org/2000/svg">
+            <!-- Team illustration -->
+            <!-- Background elements -->
+            <circle cx="190" cy="200" r="160" fill="#c8dff5" opacity=".4"/>
+            <!-- Cleaner 1 -->
+            <circle cx="120" cy="180" r="28" fill="white" opacity=".95"/>
+            <path d="M92 222 Q120 206 148 222 L158 290 H82 Z" fill="#1a6fb5" opacity=".8"/>
+            <line x1="148" y1="214" x2="185" y2="175" stroke="#8899ab" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="188" cy="170" rx="18" ry="8" fill="#5dd9c7" opacity=".8"/>
+            <!-- Cleaner 2 -->
+            <circle cx="260" cy="165" r="28" fill="white" opacity=".95"/>
+            <path d="M232 207 Q260 191 288 207 L298 275 H222 Z" fill="#2bb5a0" opacity=".8"/>
+            <!-- Spray bottle -->
+            <rect x="286" y="195" width="20" height="30" rx="5" fill="#0d2137" opacity=".5"/>
+            <path d="M290 195 L290 185 L298 185" stroke="#0d2137" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/>
+            <!-- Spray dots -->
+            <circle cx="314" cy="183" r="3" fill="#5dd9c7" opacity=".7"/>
+            <circle cx="320" cy="190" r="2" fill="#5dd9c7" opacity=".5"/>
+            <circle cx="310" cy="175" r="2" fill="#5dd9c7" opacity=".5"/>
+            <!-- Stars / quality marks -->
+            <text x="60" y="140" font-size="24" fill="#f59e0b" opacity=".9">★</text>
+            <text x="290" y="130" font-size="18" fill="#f59e0b" opacity=".7">★</text>
+            <text x="180" y="100" font-size="14" fill="#2bb5a0" opacity=".8">✦</text>
+            <!-- Shield badge -->
+            <path d="M190 310 Q230 295 230 265 L230 245 L190 235 L150 245 L150 265 Q150 295 190 310Z" fill="#1a6fb5" opacity=".2"/>
+            <path d="M190 305 Q225 292 225 264 L225 248 L190 239 L155 248 L155 264 Q155 292 190 305Z" fill="none" stroke="#1a6fb5" stroke-width="2" opacity=".4"/>
+            <text x="176" y="278" font-size="20" fill="#1a6fb5" opacity=".6">✓</text>
+          </svg>
+        </div>
+        <div class="why__badge-float">
+          <div class="why__badge-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="why__badge-text">
+            <strong>10+ Years</strong>
+            <span>of cleaning excellence</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="why__content">
+        <span class="badge">Why SparkleClean</span>
+        <h2 class="section-title">Professionals You Can Truly Rely On</h2>
+        <p class="section-sub">We take the hassle out of cleaning so you can focus on what matters. Our dedicated team delivers consistent, high-quality results.</p>
+        <div class="why__feats">
+          <div class="why-feat">
+            <div class="why-feat__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h4>Fully Insured & Bonded</h4>
+              <p>Complete peace of mind. Our comprehensive insurance covers every clean we carry out in your home or business.</p>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="why-feat__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div>
+              <h4>Trained & DBS Checked Staff</h4>
+              <p>Every cleaner is professionally trained and background-checked. We only send people into your space that we'd trust in our own.</p>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="why-feat__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div>
+              <h4>Flexible Scheduling</h4>
+              <p>We work around your timetable — early mornings, evenings, and weekends available. Cleaning that fits your life.</p>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="why-feat__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <h4>Consistent, High-Quality Results</h4>
+              <p>Our quality checklists and supervisor reviews ensure the same excellent standard on every single visit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about__inner">
+      <div class="about__visual-grid">
+        <div class="about__img about__img--tall">
+          <div class="about__img-inner" style="background: linear-gradient(160deg,#dbeeff,#b8d4f5); height:340px;">
+            <svg viewBox="0 0 200 300" width="200" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="90" r="35" fill="white" opacity=".9"/>
+              <path d="M65 140 Q100 118 135 140 L148 200 H52 Z" fill="#1a6fb5" opacity=".7"/>
+              <!-- Logo on uniform -->
+              <text x="84" y="170" font-size="10" fill="white" font-weight="bold" opacity=".8">SC</text>
+              <line x1="135" y1="132" x2="170" y2="95" stroke="#8899ab" stroke-width="4" stroke-linecap="round"/>
+              <rect x="162" y="82" width="28" height="18" rx="6" fill="#5dd9c7" opacity=".7"/>
+              <text x="30" y="60" font-size="22" fill="#f59e0b" opacity=".8">★</text>
+              <text x="150" y="55" font-size="14" fill="#2bb5a0" opacity=".8">✦</text>
+              <text x="20" y="180" font-size="12" fill="#1a6fb5" opacity=".5">✦</text>
+            </svg>
+          </div>
+        </div>
+        <div class="about__img">
+          <div class="about__img-inner" style="background: linear-gradient(160deg,#cff5ef,#a8ead9); height:160px;">
+            <svg viewBox="0 0 160 140" width="160" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="60" width="120" height="70" rx="6" fill="white" opacity=".6"/>
+              <rect x="35" y="35" width="90" height="30" rx="4" fill="#2bb5a0" opacity=".4"/>
+              <rect x="35" y="73" width="35" height="25" rx="3" fill="#2bb5a0" opacity=".3"/>
+              <rect x="88" y="73" width="35" height="25" rx="3" fill="#2bb5a0" opacity=".3"/>
+              <text x="60" y="115" font-size="22" fill="#2bb5a0" opacity=".6">✓</text>
+            </svg>
+          </div>
+        </div>
+        <div class="about__img">
+          <div class="about__img-inner" style="background: linear-gradient(160deg,#fef3c7,#fde68a); height:160px;">
+            <svg viewBox="0 0 160 140" width="160" xmlns="http://www.w3.org/2000/svg">
+              <text x="55" y="80" font-size="52" fill="#f59e0b" opacity=".5">★</text>
+              <text x="30" y="110" font-size="13" fill="#92400e" opacity=".7" font-weight="600">5-Star Rated</text>
+            </svg>
+          </div>
+        </div>
+        <div class="about__stats">
+          <div class="about__stat"><div class="about__stat-num">10+</div><div class="about__stat-label">Years Experience</div></div>
+          <div class="about__stat"><div class="about__stat-num">700+</div><div class="about__stat-label">Happy Clients</div></div>
+          <div class="about__stat"><div class="about__stat-num">98%</div><div class="about__stat-label">Satisfaction Rate</div></div>
+          <div class="about__stat"><div class="about__stat-num">15+</div><div class="about__stat-label">Team Members</div></div>
+        </div>
+      </div>
+
+      <div class="about__content">
+        <span class="badge">About Us</span>
+        <h2 class="section-title">A Local Team with a Passion for Pristine</h2>
+        <p>SparkleClean was founded over a decade ago with a simple belief: everyone deserves a clean, comfortable space — and they deserve it delivered with care, honesty, and professionalism.</p>
+        <p>Based in Plymouth, we serve homes and businesses across Devon and Cornwall. Our team of trained, DBS-checked cleaners takes pride in every job, no matter the size. From a weekly home clean to a large commercial contract, we treat every client with the same respect and dedication.</p>
+        <p>We're not just a cleaning company — we're your local partners in creating spaces that feel good to live and work in.</p>
+        <div class="about__badges">
+          <div class="about__badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Fully Insured
+          </div>
+          <div class="about__badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            DBS Checked
+          </div>
+          <div class="about__badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Reliable & Punctual
+          </div>
+          <div class="about__badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Local Plymouth Business
+          </div>
+        </div>
+        <br/>
+        <a href="#contact" class="btn btn-primary" style="margin-top:8px;">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section class="section section--alt" id="gallery">
+  <div class="container">
+    <div class="gallery__header">
+      <span class="badge">Our Work</span>
+      <h2 class="section-title">Cleaning Done Right</h2>
+      <p class="section-sub" style="margin:0 auto;">A glimpse of the spaces we've transformed — from cosy homes to busy offices.</p>
+    </div>
+    <div class="gallery__grid">
+      <!-- Item 1: wide top-left -->
+      <div class="gallery__item gallery__item--wide" style="height:240px;">
+        <div class="gallery__inner" style="background:linear-gradient(135deg,#dbeeff,#b3d4f5);height:100%;">
+          <svg viewBox="0 0 500 220" width="500" xmlns="http://www.w3.org/2000/svg">
+            <!-- Kitchen clean -->
+            <rect x="0" y="140" width="500" height="80" fill="#fff" opacity=".3"/>
+            <rect x="20" y="100" width="460" height="50" rx="4" fill="#fff" opacity=".4"/>
+            <!-- Cupboards -->
+            <rect x="20" y="20" width="100" height="85" rx="4" fill="#fff" opacity=".5"/>
+            <rect x="130" y="20" width="100" height="85" rx="4" fill="#fff" opacity=".5"/>
+            <rect x="240" y="20" width="100" height="85" rx="4" fill="#fff" opacity=".5"/>
+            <rect x="350" y="20" width="130" height="85" rx="4" fill="#fff" opacity=".5"/>
+            <!-- Sink -->
+            <rect x="200" y="104" width="100" height="35" rx="6" fill="#1a6fb5" opacity=".2"/>
+            <circle cx="250" cy="121" r="6" fill="#1a6fb5" opacity=".3"/>
+            <!-- Cleaner -->
+            <circle cx="380" cy="90" r="22" fill="white" opacity=".9"/>
+            <path d="M358 124 Q380 110 402 124 L412 175 H348 Z" fill="#1a6fb5" opacity=".7"/>
+            <!-- Spray -->
+            <rect x="400" y="112" width="14" height="22" rx="4" fill="#0d2137" opacity=".5"/>
+            <circle cx="421" cy="108" r="3" fill="#5dd9c7" opacity=".7"/>
+            <circle cx="426" cy="115" r="2" fill="#5dd9c7" opacity=".5"/>
+            <text x="50" y="75" font-size="20" fill="#f59e0b" opacity=".6">✦</text>
+            <text x="440" y="70" font-size="14" fill="#2bb5a0" opacity=".7">✦</text>
+          </svg>
+        </div>
+        <div class="gallery__overlay"><span class="gallery__label">Kitchen Deep Clean</span></div>
+      </div>
+
+      <!-- Item 2: tall right -->
+      <div class="gallery__item gallery__item--tall" style="height:496px;">
+        <div class="gallery__inner" style="background:linear-gradient(160deg,#0d2137,#1a5d9e);height:100%;">
+          <svg viewBox="0 0 220 460" width="220" xmlns="http://www.w3.org/2000/svg">
+            <!-- Office tower outside view -->
+            <rect x="30" y="20" width="160" height="380" rx="8" fill="#1a6fb5" opacity=".2"/>
+            <!-- Floor windows -->
+            <rect x="50" y="40" width="50" height="35" rx="3" fill="#5dd9c7" opacity=".3"/>
+            <rect x="120" y="40" width="50" height="35" rx="3" fill="#5dd9c7" opacity=".2"/>
+            <rect x="50" y="90" width="50" height="35" rx="3" fill="white" opacity=".15"/>
+            <rect x="120" y="90" width="50" height="35" rx="3" fill="#5dd9c7" opacity=".35"/>
+            <rect x="50" y="140" width="50" height="35" rx="3" fill="white" opacity=".15"/>
+            <rect x="120" y="140" width="50" height="35" rx="3" fill="white" opacity=".1"/>
+            <rect x="50" y="190" width="50" height="35" rx="3" fill="#5dd9c7" opacity=".25"/>
+            <rect x="120" y="190" width="50" height="35" rx="3" fill="white" opacity=".2"/>
+            <!-- Cleaner on window ledge -->
+            <circle cx="110" cy="270" r="20" fill="white" opacity=".9"/>
+            <path d="M90 300 Q110 288 130 300 L138 340 H82 Z" fill="#2bb5a0" opacity=".8"/>
+            <!-- Squeegee -->
+            <line x1="128" y1="292" x2="165" y2="260" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+            <rect x="158" y="252" rx="3" width="20" height="12" fill="#5dd9c7" opacity=".8"/>
+            <text x="55" y="240" font-size="16" fill="#f59e0b" opacity=".7">✦</text>
+            <text x="155" y="230" font-size="11" fill="white" opacity=".4">✦</text>
+            <!-- Shine lines -->
+            <line x1="50" y1="40" x2="100" y2="75" stroke="white" stroke-width="1" opacity=".1"/>
+          </svg>
+        </div>
+        <div class="gallery__overlay"><span class="gallery__label">Commercial Office Block</span></div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="gallery__item" style="height:240px;">
+        <div class="gallery__inner" style="background:linear-gradient(135deg,#cff5ef,#a8ead9);height:100%;">
+          <svg viewBox="0 0 220 220" width="220" xmlns="http://www.w3.org/2000/svg">
+            <!-- Bathroom scene -->
+            <rect x="30" y="140" width="160" height="70" rx="8" fill="white" opacity=".6"/>
+            <ellipse cx="110" cy="140" rx="80" ry="18" fill="white" opacity=".5"/>
+            <!-- Bath fittings -->
+            <rect x="55" y="148" width="110" height="50" rx="6" fill="#a8ead9" opacity=".5"/>
+            <circle cx="110" cy="150" r="8" fill="#2bb5a0" opacity=".5"/>
+            <!-- Tiles background -->
+            <rect x="0" y="0" width="220" height="140" fill="#e8faf5"/>
+            <line x1="0" y1="35" x2="220" y2="35" stroke="#2bb5a0" stroke-width="1" opacity=".2"/>
+            <line x1="0" y1="70" x2="220" y2="70" stroke="#2bb5a0" stroke-width="1" opacity=".2"/>
+            <line x1="0" y1="105" x2="220" y2="105" stroke="#2bb5a0" stroke-width="1" opacity=".2"/>
+            <line x1="55" y1="0" x2="55" y2="140" stroke="#2bb5a0" stroke-width="1" opacity=".2"/>
+            <line x1="110" y1="0" x2="110" y2="140" stroke="#2bb5a0" stroke-width="1" opacity=".2"/>
+            <line x1="165" y1="0" x2="165" y2="140" stroke="#2bb5a0" stroke-width="1" opacity=".2"/>
+            <!-- Cleaner arm and cloth -->
+            <circle cx="80" cy="75" r="15" fill="white" opacity=".9"/>
+            <path d="M65 100 Q80 90 95 100 L100 140 H60 Z" fill="#2bb5a0" opacity=".7"/>
+            <line x1="95" y1="95" x2="125" y2="68" stroke="#8899ab" stroke-width="3" stroke-linecap="round"/>
+            <rect x="118" y="60" rx="6" width="22" height="14" fill="white" opacity=".8"/>
+            <text x="140" y="50" font-size="16" fill="#f59e0b" opacity=".7">✦</text>
+          </svg>
+        </div>
+        <div class="gallery__overlay"><span class="gallery__label">Bathroom Sanitisation</span></div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="gallery__item gallery__item--wide" style="height:240px;">
+        <div class="gallery__inner" style="background:linear-gradient(135deg,#fef3c7,#fde68a);height:100%;">
+          <svg viewBox="0 0 500 220" width="500" xmlns="http://www.w3.org/2000/svg">
+            <!-- Retail shop floor -->
+            <rect x="0" y="160" width="500" height="60" fill="#fff" opacity=".3"/>
+            <!-- Shelving -->
+            <rect x="20" y="40" width="12" height="140" fill="#92400e" opacity=".2"/>
+            <rect x="140" y="40" width="12" height="140" fill="#92400e" opacity=".2"/>
+            <rect x="20" y="60" width="132" height="8" rx="2" fill="#92400e" opacity=".25"/>
+            <rect x="20" y="100" width="132" height="8" rx="2" fill="#92400e" opacity=".25"/>
+            <rect x="20" y="140" width="132" height="8" rx="2" fill="#92400e" opacity=".25"/>
+            <!-- Products -->
+            <rect x="35" y="65" width="18" height="32" rx="3" fill="#1a6fb5" opacity=".4"/>
+            <rect x="60" y="68" width="16" height="29" rx="3" fill="#2bb5a0" opacity=".4"/>
+            <rect x="83" y="63" width="20" height="34" rx="3" fill="#f59e0b" opacity=".4"/>
+            <rect x="110" y="67" width="16" height="30" rx="3" fill="#1a6fb5" opacity=".3"/>
+            <!-- Counter -->
+            <rect x="280" y="100" width="200" height="80" rx="6" fill="white" opacity=".5"/>
+            <rect x="280" y="92" width="200" height="14" rx="4" fill="white" opacity=".6"/>
+            <!-- Cleaner with mop -->
+            <circle cx="230" cy="115" r="22" fill="white" opacity=".9"/>
+            <path d="M208 148 Q230 135 252 148 L262 200 H198 Z" fill="#1a6fb5" opacity=".7"/>
+            <line x1="252" y1="140" x2="290" y2="100" stroke="#8899ab" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="293" cy="95" rx="16" ry="7" fill="#5dd9c7" opacity=".7"/>
+            <text x="340" y="80" font-size="18" fill="#f59e0b" opacity=".7">✦</text>
+            <text x="170" y="75" font-size="13" fill="#2bb5a0" opacity=".7">✦</text>
+          </svg>
+        </div>
+        <div class="gallery__overlay"><span class="gallery__label">Retail Space Cleaning</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="testimonials__header">
+      <span class="badge">Client Reviews</span>
+      <h2 class="section-title">What Our Clients Say</h2>
+      <p class="section-sub" style="margin:0 auto;">Don't just take our word for it — here's what our happy customers have to say.</p>
+    </div>
+    <div class="testimonials__grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"SparkleClean has been looking after my home for two years now. The team is always on time, thorough, and so friendly. My house has never been cleaner — I couldn't imagine going back to doing it myself!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: linear-gradient(135deg,#1a6fb5,#5dd9c7);">S</div>
+          <div>
+            <div class="testi-name">Sarah M.</div>
+            <div class="testi-role">Domestic Client, Plymouth</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"We use SparkleClean for our office suite every week. They're professional, discreet, and the results are consistently excellent. Our staff have commented on how much nicer the office feels. Highly recommend."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: linear-gradient(135deg,#2bb5a0,#1a6fb5);">J</div>
+          <div>
+            <div class="testi-name">James R.</div>
+            <div class="testi-role">Office Manager, Tavistock</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Booked SparkleClean for an end-of-tenancy clean and got my full deposit back. Absolutely spotless job from top to bottom. Quick, efficient, and great value. Will use again for my new place!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: linear-gradient(135deg,#f59e0b,#1a6fb5);">E</div>
+          <div>
+            <div class="testi-name">Emily T.</div>
+            <div class="testi-role">Tenancy Client, Exeter</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="section section--alt" id="faq">
+  <div class="container">
+    <div class="faq__inner">
+      <div class="faq__header">
+        <span class="badge">FAQ</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-sub" style="margin:0 auto;">Everything you need to know before booking with us.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">
+            Do I need to be home when you clean?
+            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-a"><p>Not at all! Many of our clients give us a key or access code. All of our staff are fully DBS checked and insured, so you can feel completely confident leaving us to work while you're out.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            Do you bring your own cleaning supplies?
+            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-a"><p>Yes! We bring all the products and equipment needed to do a thorough job. If you have specific preferences or any allergies, just let us know and we can accommodate eco-friendly or fragrance-free alternatives.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            How do I get a quote?
+            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-a"><p>Simply fill in our contact form below or give us a call on 01752 000 000. We'll ask a few questions about your property and requirements, then provide a tailored quote with no obligation.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            Are you insured?
+            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-a"><p>Absolutely. SparkleClean is fully insured with comprehensive public liability cover. You're completely protected on every clean we carry out in your home or business premises.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            Can I change or cancel my booking?
+            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-a"><p>We understand life can be unpredictable. We ask for at least 24 hours notice for changes or cancellations. Just give us a call or drop us a message and we'll sort it out straight away.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            Do you clean on weekends?
+            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-a"><p>Yes — we offer flexible scheduling including early mornings, evenings, and weekends to fit around your life or business hours. Availability varies, so contact us to discuss your ideal time slot.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA BANNER ── -->
+<section class="cta-banner">
+  <div class="container">
+    <span class="badge" style="background:rgba(93,217,199,.15);color:#5dd9c7;">Ready to Get Started?</span>
+    <h2>Your Cleanest Space Is Just One Call Away</h2>
+    <p>Request a free, no-obligation quote today. We'll get back to you within a few hours.</p>
+    <div class="cta-banner__actions">
+      <a href="#contact" class="btn btn-white">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Request a Free Quote
+      </a>
+      <a href="tel:+441752000000" class="btn btn-outline" style="border-color:rgba(255,255,255,.4);color:white;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .82h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.09 17.91l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        01752 000 000
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact__inner">
+      <div class="contact__info">
+        <span class="badge">Get in Touch</span>
+        <h2>Request Your Free Quote Today</h2>
+        <p>We'd love to hear from you. Fill in the form and we'll get back to you promptly — usually within a few hours.</p>
+        <div class="contact__details">
+          <div class="contact__detail">
+            <div class="contact__detail-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .82h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.09 17.91l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div class="contact__detail-text">
+              <strong>Phone</strong>
+              <a href="tel:+441752000000">01752 000 000</a>
+            </div>
+          </div>
+          <div class="contact__detail">
+            <div class="contact__detail-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact__detail-text">
+              <strong>Email</strong>
+              <a href="mailto:hello@sparkleclean.co.uk">hello@sparkleclean.co.uk</a>
+            </div>
+          </div>
+          <div class="contact__detail">
+            <div class="contact__detail-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact__detail-text">
+              <strong>Service Areas</strong>
+              <span>Plymouth, Devon & Cornwall</span>
+            </div>
+          </div>
+          <div class="contact__detail">
+            <div class="contact__detail-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="contact__detail-text">
+              <strong>Hours</strong>
+              <span>Mon – Sat: 7:00am – 8:00pm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact__form-wrap">
+        <h3 class="form-title">Get a Free Quote</h3>
+        <form id="quoteForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="01752 000 000" />
+            </div>
+            <div class="form-group">
+              <label for="service">Type of Service *</label>
+              <select id="service" name="service" required>
+                <option value="">Select service...</option>
+                <option value="domestic">Domestic Cleaning</option>
+                <option value="commercial">Commercial Cleaning</option>
+                <option value="deep">Deep Clean (One-off)</option>
+                <option value="tenancy">End of Tenancy</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group form-group--full">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" placeholder="Tell us about your property, how often you'd like cleaning, and any other details..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send Quote Request
+          </button>
+          <p class="form-note">🔒 We never share your details. We'll respond within a few hours.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="nav__logo" style="margin-bottom:4px;">
+          <div class="nav__logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <span class="footer__logo-text">SparkleClean</span>
+        </div>
+        <p>Professional domestic and commercial cleaning services across Plymouth, Devon, and Cornwall. Trusted, insured, and always reliable.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter/X">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Domestic Cleaning</a></li>
+          <li><a href="#services">Commercial Cleaning</a></li>
+          <li><a href="#services">Deep Cleans</a></li>
+          <li><a href="#services">End of Tenancy</a></li>
+          <li><a href="#services">Office Cleaning</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contact Us</h4>
+        <ul>
+          <li><a href="tel:+441752000000">📞 01752 000 000</a></li>
+          <li><a href="mailto:hello@sparkleclean.co.uk">✉️ hello@sparkleclean.co.uk</a></li>
+          <li>📍 Plymouth, Devon</li>
+          <li>🕐 Mon–Sat: 7am – 8pm</li>
+        </ul>
+        <div style="margin-top:16px;">
+          <p style="font-size:.82rem;font-weight:600;color:rgba(255,255,255,.5);margin-bottom:8px;">SERVICE AREAS</p>
+          <p style="font-size:.82rem;line-height:1.6;">Plymouth · Tavistock · Saltash · Liskeard · Torpoint · Ivybridge · Kingsbridge · Exeter</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 SparkleClean Ltd. All rights reserved. Registered in England & Wales.</p>
+      <nav class="footer__nav">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast notification -->
+<div class="toast" id="toast">
+  <div class="toast-icon">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  </div>
+  <div>
+    <strong style="display:block;margin-bottom:2px;">Quote request sent!</strong>
+    <span style="font-size:.85rem;opacity:.8;">We'll be in touch shortly.</span>
+  </div>
+</div>
+
+<script>
+  // ── Sticky nav shadow ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // ── Mobile menu ──
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    const spans = burger.querySelectorAll('span');
+    if (mobileMenu.classList.contains('open')) {
+      spans[0].style.transform = 'rotate(45deg) translate(5px,5px)';
+      spans[1].style.opacity = '0';
+      spans[2].style.transform = 'rotate(-45deg) translate(5px,-5px)';
+    } else {
+      spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+    }
+  });
+
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      const spans = burger.querySelectorAll('span');
+      spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+    });
+  });
+
+  // ── FAQ accordion ──
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // ── Contact form ──
+  document.getElementById('quoteForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const service = document.getElementById('service').value;
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !email || !service || !message) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    this.reset();
+    setTimeout(() => toast.classList.remove('show'), 4500);
+  });
+
+  // ── Fade-in on scroll ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.service-card, .testi-card, .why-feat, .faq-item, .about__stat').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .55s ease, transform .55s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
